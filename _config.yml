@@ -7,7 +7,7 @@ markdown: kramdown
 theme: jekyll-theme-modernist
 permalink: /:year/:month/:title/
 show_downloads: false
-exclude: ["README.md"]
+exclude: ["README.md", "STYLE.md", "CLAUDE.md", "install.sh", "serve.sh"]
 plugins:
 #  - jekyll-crosspost-to-medium
   - jemoji
