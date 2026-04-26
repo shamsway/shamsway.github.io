@@ -8,3 +8,6 @@ serve.sh
 install.sh
 .jekyll-cache/
 .jekyll-cache/*
+CLAUDE.md
+STYLE.md
+.local_docs/
