@@ -194,10 +194,10 @@ article.home {
     color: var(--sw-paper-text);
 
     a {
-      color: var(--sw-accent-2);
+      color: var(--sw-paper-text);
       text-decoration: none;
       &:hover {
-        color: var(--sw-accent);
+        color: var(--sw-accent-2);
         text-decoration: none;
       }
     }
