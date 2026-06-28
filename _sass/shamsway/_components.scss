@@ -168,7 +168,7 @@ section {
   font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0.12em;
-  color: var(--sw-text-muted);
+  color: var(--sw-paper-soft);
   margin-bottom: 0.5em;
 }
 
@@ -197,7 +197,7 @@ article.home {
       color: var(--sw-paper-text);
       text-decoration: none;
       &:hover {
-        color: var(--sw-accent-2);
+        color: var(--sw-paper-link);
         text-decoration: none;
       }
     }
@@ -256,7 +256,7 @@ ul.post-pagination {
 
 // Disqus load-on-demand placeholder
 #disqus-placeholder button {
-  background: var(--sw-accent-2) !important;
+  background: var(--sw-paper-link) !important;
   transition: background var(--sw-motion-fast) var(--sw-ease);
 
   &:hover {

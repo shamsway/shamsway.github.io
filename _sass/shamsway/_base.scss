@@ -155,8 +155,8 @@ dt {
 // Paper surface overrides (Field Notebook)
 .paper-surface {
   a {
-    color: var(--sw-accent-2);
-    &:hover { color: darken(#3273dc, 15%); }
+    color: var(--sw-paper-link);
+    &:hover { color: darken(#2860b8, 15%); }
   }
 
   h1, h2, h3, h4, h5, h6 {
@@ -172,7 +172,7 @@ dt {
 
   blockquote {
     background: rgba(0,0,0,0.04);
-    border-left-color: var(--sw-accent-2);
+    border-left-color: var(--sw-paper-link);
     color: var(--sw-paper-soft);
   }
 
