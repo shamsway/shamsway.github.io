@@ -1,0 +1,944 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Shared theme exploration</title>
+    <style>
+      :root {
+        --ink-0: #0e1113;
+        --ink-1: #15191c;
+        --ink-2: #20262a;
+        --paper-0: #f3eee4;
+        --paper-1: #fffaf0;
+        --text: #e8ecef;
+        --text-soft: #b7c0c5;
+        --paper-text: #22282c;
+        --paper-soft: #63707a;
+        --teal: #28d7e8;
+        --blue: #3273dc;
+        --amber: #f0b35a;
+        --berry: #c9587a;
+        --green: #76c893;
+        --border-dark: #334049;
+        --border-light: #d8cfbf;
+        --shadow: 0 18px 60px rgba(0, 0, 0, 0.28);
+        --mono: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+        --sans: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        color-scheme: dark;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        font-family: var(--sans);
+        line-height: 1.55;
+        background:
+          radial-gradient(circle at 22% 0%, rgba(40, 215, 232, 0.08), transparent 34rem),
+          linear-gradient(180deg, #101316 0%, #15100f 100%);
+        color: var(--text);
+        overflow-x: hidden;
+      }
+
+      body::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40'%3E%3Ccircle cx='20' cy='20' r='1' fill='%2328D7E8' opacity='0.09'/%3E%3C/svg%3E");
+        opacity: 0.9;
+      }
+
+      a {
+        color: inherit;
+      }
+
+      .page {
+        width: min(1180px, calc(100% - 32px));
+        margin: 0 auto;
+        position: relative;
+      }
+
+      .topbar {
+        min-height: 72px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 24px;
+        border-bottom: 1px solid rgba(216, 207, 191, 0.16);
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        min-width: 0;
+      }
+
+      .mark {
+        width: 36px;
+        height: 36px;
+        border: 1px solid rgba(40, 215, 232, 0.45);
+        border-radius: 8px;
+        display: grid;
+        place-items: center;
+        color: var(--teal);
+        font-family: var(--mono);
+        box-shadow: 0 0 30px rgba(40, 215, 232, 0.1);
+      }
+
+      .brand strong,
+      .nav a,
+      .eyebrow,
+      .kicker,
+      .meta {
+        letter-spacing: 0;
+      }
+
+      .brand strong {
+        display: block;
+        font-size: 1rem;
+      }
+
+      .brand span {
+        display: block;
+        color: var(--text-soft);
+        font-size: 0.86rem;
+      }
+
+      .nav {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        flex-wrap: wrap;
+        justify-content: flex-end;
+      }
+
+      .nav a {
+        text-decoration: none;
+        color: var(--text-soft);
+        font-size: 0.92rem;
+        padding: 8px 10px;
+        border-radius: 8px;
+      }
+
+      .nav a:hover {
+        color: var(--text);
+        background: rgba(255, 255, 255, 0.06);
+      }
+
+      .hero {
+        padding: 72px 0 48px;
+        display: grid;
+        grid-template-columns: minmax(0, 1.2fr) minmax(320px, 0.8fr);
+        gap: 42px;
+        align-items: end;
+      }
+
+      .eyebrow {
+        color: var(--teal);
+        font-size: 0.8rem;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 0.13em;
+        margin-bottom: 14px;
+      }
+
+      h1,
+      h2,
+      h3,
+      p {
+        margin-top: 0;
+      }
+
+      h1 {
+        font-size: clamp(2.35rem, 8vw, 5.6rem);
+        line-height: 0.98;
+        max-width: 10ch;
+        margin-bottom: 22px;
+      }
+
+      .lead {
+        color: var(--text-soft);
+        font-size: clamp(1rem, 2vw, 1.22rem);
+        max-width: 66ch;
+      }
+
+      .hero-actions {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+        margin-top: 28px;
+      }
+
+      .button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 42px;
+        padding: 0 14px;
+        border-radius: 8px;
+        border: 1px solid rgba(40, 215, 232, 0.42);
+        color: var(--text);
+        text-decoration: none;
+        background: rgba(40, 215, 232, 0.08);
+        font-weight: 700;
+      }
+
+      .button.secondary {
+        border-color: rgba(216, 207, 191, 0.22);
+        background: rgba(255, 255, 255, 0.04);
+        color: var(--text-soft);
+      }
+
+      .swatch-panel,
+      .option,
+      .note {
+        border: 1px solid rgba(216, 207, 191, 0.17);
+        border-radius: 8px;
+        background: rgba(21, 25, 28, 0.82);
+        box-shadow: var(--shadow);
+      }
+
+      .swatch-panel {
+        padding: 20px;
+        min-width: 0;
+      }
+
+      .terminal-title {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        margin-bottom: 16px;
+        color: var(--text-soft);
+        font-family: var(--mono);
+        font-size: 0.82rem;
+      }
+
+      .dot {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        background: var(--berry);
+      }
+
+      .dot:nth-child(2) {
+        background: var(--amber);
+      }
+
+      .dot:nth-child(3) {
+        background: var(--green);
+      }
+
+      .swatches {
+        display: grid;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: 8px;
+      }
+
+      .swatch {
+        aspect-ratio: 1;
+        border-radius: 8px;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+      }
+
+      .console-lines {
+        margin: 18px 0 0;
+        font-family: var(--mono);
+        color: var(--text-soft);
+        font-size: 0.84rem;
+        overflow-wrap: anywhere;
+      }
+
+      .console-lines span {
+        color: var(--teal);
+      }
+
+      .section-heading {
+        display: flex;
+        align-items: end;
+        justify-content: space-between;
+        gap: 24px;
+        padding: 42px 0 16px;
+      }
+
+      .section-heading h2 {
+        font-size: clamp(1.5rem, 4vw, 2.35rem);
+        margin-bottom: 0;
+      }
+
+      .section-heading p {
+        color: var(--text-soft);
+        max-width: 48ch;
+        margin-bottom: 0;
+      }
+
+      .options {
+        display: grid;
+        gap: 24px;
+        padding-bottom: 48px;
+      }
+
+      .option {
+        overflow: hidden;
+      }
+
+      .option-header {
+        display: grid;
+        grid-template-columns: 0.84fr 1.16fr;
+        gap: 0;
+        min-height: 520px;
+      }
+
+      .option-copy {
+        padding: clamp(22px, 4vw, 42px);
+        min-width: 0;
+      }
+
+      .kicker {
+        color: var(--teal);
+        font-size: 0.78rem;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 0.12em;
+        margin-bottom: 12px;
+      }
+
+      .option h3 {
+        font-size: clamp(1.7rem, 4vw, 3.2rem);
+        line-height: 1.02;
+        margin-bottom: 16px;
+      }
+
+      .option-copy p {
+        color: var(--text-soft);
+      }
+
+      .tags {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+        margin-top: 24px;
+      }
+
+      .tag {
+        padding: 6px 9px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.06);
+        color: var(--text-soft);
+        font-size: 0.78rem;
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        max-width: 100%;
+      }
+
+      .mock {
+        padding: 22px;
+        min-width: 0;
+        background: #0d1012;
+        border-left: 1px solid rgba(216, 207, 191, 0.16);
+      }
+
+      .browser {
+        width: 100%;
+        min-width: 0;
+        min-height: 100%;
+        border-radius: 8px;
+        overflow: hidden;
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        background: var(--ink-1);
+      }
+
+      .browser-bar {
+        height: 38px;
+        display: flex;
+        align-items: center;
+        gap: 7px;
+        padding: 0 12px;
+        background: #0a0d0f;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      }
+
+      .browser-body {
+        min-height: 452px;
+      }
+
+      .field .browser-body {
+        background: var(--paper-1);
+        color: var(--paper-text);
+        display: grid;
+        grid-template-columns: 190px 1fr;
+      }
+
+      .field-aside {
+        background: #171411;
+        color: var(--text);
+        padding: 22px 18px;
+      }
+
+      .field-logo {
+        font-weight: 900;
+        font-size: 1.05rem;
+        margin-bottom: 28px;
+      }
+
+      .field-nav {
+        display: grid;
+        gap: 10px;
+        color: #d6ccbd;
+        font-size: 0.84rem;
+      }
+
+      .field-main {
+        padding: 34px;
+      }
+
+      .field-main h4 {
+        font-size: 2rem;
+        line-height: 1.05;
+        max-width: 12ch;
+        margin: 0 0 18px;
+      }
+
+      .post-card {
+        border-top: 1px solid var(--border-light);
+        padding: 18px 0;
+      }
+
+      .post-card strong {
+        display: block;
+        margin-bottom: 6px;
+      }
+
+      .meta {
+        color: var(--paper-soft);
+        font-family: var(--mono);
+        font-size: 0.76rem;
+      }
+
+      .lab .browser-body {
+        background:
+          linear-gradient(rgba(40, 215, 232, 0.05) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(40, 215, 232, 0.05) 1px, transparent 1px),
+          #0f1316;
+        background-size: 28px 28px;
+        padding: 26px;
+      }
+
+      .lab-nav {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        color: var(--text-soft);
+        font-size: 0.8rem;
+        margin-bottom: 26px;
+      }
+
+      .lab-title {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        gap: 20px;
+        align-items: start;
+        margin-bottom: 26px;
+      }
+
+      .lab-title h4 {
+        font-size: 2.2rem;
+        line-height: 1.02;
+        margin: 0;
+      }
+
+      .status-pill {
+        color: #0a1510;
+        background: var(--green);
+        padding: 6px 9px;
+        border-radius: 999px;
+        font-weight: 900;
+        font-size: 0.72rem;
+      }
+
+      .topology {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 12px;
+      }
+
+      .node,
+      .service-list,
+      .workbench-card,
+      .doc-row {
+        border-radius: 8px;
+        border: 1px solid rgba(40, 215, 232, 0.24);
+        background: rgba(21, 25, 28, 0.84);
+      }
+
+      .node {
+        min-height: 112px;
+        padding: 14px;
+      }
+
+      .node strong {
+        display: block;
+        color: var(--text);
+        margin-bottom: 8px;
+      }
+
+      .node span {
+        display: block;
+        color: var(--text-soft);
+        font-family: var(--mono);
+        font-size: 0.75rem;
+      }
+
+      .service-list {
+        margin-top: 12px;
+        padding: 12px;
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 8px;
+      }
+
+      .service-list span {
+        color: var(--text-soft);
+        font-size: 0.76rem;
+        padding: 8px;
+        border-radius: 6px;
+        background: rgba(255, 255, 255, 0.05);
+        text-align: center;
+      }
+
+      .workbench .browser-body {
+        background: #111312;
+        display: grid;
+        grid-template-columns: 1.05fr 0.95fr;
+        color: var(--text);
+      }
+
+      .workbench-left {
+        padding: 28px;
+        border-right: 1px solid rgba(216, 207, 191, 0.14);
+      }
+
+      .workbench-left h4 {
+        font-size: 2rem;
+        line-height: 1.05;
+        margin: 0 0 18px;
+      }
+
+      .doc-row {
+        display: grid;
+        grid-template-columns: 12px 1fr;
+        gap: 12px;
+        padding: 12px;
+        margin-bottom: 10px;
+      }
+
+      .stripe {
+        border-radius: 999px;
+        background: var(--amber);
+      }
+
+      .doc-row:nth-child(3) .stripe {
+        background: var(--teal);
+      }
+
+      .doc-row:nth-child(4) .stripe {
+        background: var(--berry);
+      }
+
+      .doc-row strong {
+        display: block;
+      }
+
+      .doc-row span {
+        color: var(--text-soft);
+        font-size: 0.78rem;
+      }
+
+      .workbench-right {
+        padding: 22px;
+        background: #0b0d0c;
+      }
+
+      .cli {
+        font-family: var(--mono);
+        font-size: 0.78rem;
+        color: var(--text-soft);
+        border: 1px solid rgba(255, 255, 255, 0.13);
+        border-radius: 8px;
+        padding: 14px;
+        background: #080a09;
+        min-height: 245px;
+      }
+
+      .cli b {
+        color: var(--teal);
+        font-weight: 500;
+      }
+
+      .token-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 14px;
+        margin-top: 18px;
+      }
+
+      .mini-token {
+        height: 54px;
+        border-radius: 8px;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+      }
+
+      .notes {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 16px;
+        padding-bottom: 64px;
+      }
+
+      .note {
+        padding: 20px;
+      }
+
+      .note h3 {
+        font-size: 1rem;
+        margin-bottom: 8px;
+      }
+
+      .note p {
+        color: var(--text-soft);
+        font-size: 0.92rem;
+        margin-bottom: 0;
+      }
+
+      @media (max-width: 860px) {
+        .hero,
+        .option-header,
+        .field .browser-body,
+        .workbench .browser-body,
+        .notes {
+          grid-template-columns: 1fr;
+        }
+
+        .mock {
+          border-left: 0;
+          border-top: 1px solid rgba(216, 207, 191, 0.16);
+        }
+
+        .section-heading {
+          align-items: start;
+          flex-direction: column;
+        }
+
+        .field-aside {
+          display: flex;
+          justify-content: space-between;
+          gap: 16px;
+        }
+
+        .field-nav {
+          grid-template-columns: repeat(3, auto);
+          align-content: start;
+        }
+      }
+
+      @media (max-width: 560px) {
+        .page {
+          width: min(100% - 32px, 1180px);
+        }
+
+        .topbar,
+        .lab-title {
+          align-items: flex-start;
+          flex-direction: column;
+        }
+
+        .topbar {
+          padding: 14px 0;
+        }
+
+        .nav {
+          justify-content: flex-start;
+        }
+
+        .hero {
+          padding-top: 42px;
+        }
+
+        .option-copy,
+        .mock,
+        .field-main,
+        .lab .browser-body,
+        .workbench-left,
+        .workbench-right {
+          padding: 18px;
+        }
+
+        .topology,
+        .service-list,
+        .token-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .swatches {
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+
+        .field-nav {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="page">
+      <header class="topbar">
+        <div class="brand">
+          <div class="mark">~/</div>
+          <div>
+            <strong>Shamsway shared theme</strong>
+            <span>Blog, lab docs, project sites, apps, and terminals</span>
+          </div>
+        </div>
+        <nav class="nav" aria-label="Mockup sections">
+          <a href="#field-notebook">Field notebook</a>
+          <a href="#lab-console">Lab console</a>
+          <a href="#workbench">Workbench</a>
+          <a href="./theme-options.md">Brief</a>
+        </nav>
+      </header>
+
+      <main>
+        <section class="hero">
+          <div>
+            <div class="eyebrow">Design exploration</div>
+            <h1>One theme, several habitats</h1>
+            <p class="lead">The goal is a personal system that can hold long-form writing, Octant explainers, project dashboards, and maybe even a shell prompt without pretending to be a corporate portal. Clean, technical, a little warm, and allowed to smile when the work calls for it.</p>
+            <div class="hero-actions">
+              <a class="button" href="#field-notebook">Compare directions</a>
+              <a class="button secondary" href="./theme-options.md">Read the brief</a>
+            </div>
+          </div>
+          <aside class="swatch-panel" aria-label="Theme token preview">
+            <div class="terminal-title">
+              <span class="dot"></span>
+              <span class="dot"></span>
+              <span class="dot"></span>
+              <span>tokens.shamsway.local</span>
+            </div>
+            <div class="swatches">
+              <div class="swatch" style="background:#0e1113"></div>
+              <div class="swatch" style="background:#20262a"></div>
+              <div class="swatch" style="background:#28d7e8"></div>
+              <div class="swatch" style="background:#f0b35a"></div>
+              <div class="swatch" style="background:#c9587a"></div>
+            </div>
+            <p class="console-lines"><span>$</span> theme apply --surface blog<br><span>$</span> theme apply --surface octant-docs<br><span>$</span> theme export --target zsh,tui,jekyll</p>
+          </aside>
+        </section>
+
+        <div class="section-heading">
+          <h2>Three starting directions</h2>
+          <p>Each direction uses the same underlying tokens and components, but changes the surface mix, density, and voice. The eventual theme can support all three as modes.</p>
+        </div>
+
+        <section class="options">
+          <article class="option" id="field-notebook">
+            <div class="option-header">
+              <div class="option-copy">
+                <div class="kicker">Option A</div>
+                <h3>Field notebook</h3>
+                <p>A reader-first blog skin: warm paper content on a dark technical frame. This keeps long posts comfortable while making the site feel current. It is the least risky path for Network Brouhaha.</p>
+                <p>Best for: blog homepage, posts, link pages, personal essays, conference notes.</p>
+                <div class="tags">
+                  <span class="tag">Readable</span>
+                  <span class="tag">Personal</span>
+                  <span class="tag">Low maintenance</span>
+                  <span class="tag">Good print/PDF story</span>
+                </div>
+              </div>
+              <div class="mock field">
+                <div class="browser">
+                  <div class="browser-bar">
+                    <span class="dot"></span>
+                    <span class="dot"></span>
+                    <span class="dot"></span>
+                  </div>
+                  <div class="browser-body">
+                    <aside class="field-aside">
+                      <div class="field-logo">Network Brouhaha</div>
+                      <div class="field-nav">
+                        <span>Writing</span>
+                        <span>Projects</span>
+                        <span>About</span>
+                      </div>
+                    </aside>
+                    <div class="field-main">
+                      <div class="meta">May 2026</div>
+                      <h4>Back in the lab, mostly on purpose</h4>
+                      <p>Notes on building useful infrastructure at home without making future-you file a grievance.</p>
+                      <div class="post-card">
+                        <strong>Why Octant exists</strong>
+                        <span class="meta">Homelab, agents, operations</span>
+                      </div>
+                      <div class="post-card">
+                        <strong>Cloud networking mistakes I keep seeing</strong>
+                        <span class="meta">BGP, routing, humility</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="option" id="lab-console">
+            <div class="option-header">
+              <div class="option-copy">
+                <div class="kicker">Option B</div>
+                <h3>Lab console</h3>
+                <p>A darker, diagram-forward mode for Octant. It borrows the Instinct-style grid and glow discipline, then makes it friendlier with amber and berry accents. It should feel like a useful operator surface, not a movie terminal.</p>
+                <p>Best for: Octant landing page, architecture explainers, service catalogs, runbooks, live-ish status summaries.</p>
+                <div class="tags">
+                  <span class="tag">Diagram-forward</span>
+                  <span class="tag">Technical</span>
+                  <span class="tag">Docs plus dashboard</span>
+                  <span class="tag">Great for Octant</span>
+                </div>
+              </div>
+              <div class="mock lab">
+                <div class="browser">
+                  <div class="browser-bar">
+                    <span class="dot"></span>
+                    <span class="dot"></span>
+                    <span class="dot"></span>
+                  </div>
+                  <div class="browser-body">
+                    <div class="lab-nav">
+                      <span>octant.foo</span>
+                      <span>docs / topology / runbooks</span>
+                    </div>
+                    <div class="lab-title">
+                      <h4>Octant hybrid lab framework</h4>
+                      <span class="status-pill">Healthy enough</span>
+                    </div>
+                    <div class="topology">
+                      <div class="node">
+                        <strong>Jerry</strong>
+                        <span>Nomad</span>
+                        <span>Consul</span>
+                        <span>Ceph OSD</span>
+                      </div>
+                      <div class="node">
+                        <strong>Bobby</strong>
+                        <span>Nomad</span>
+                        <span>Consul</span>
+                        <span>Ceph OSD</span>
+                      </div>
+                      <div class="node">
+                        <strong>Billy</strong>
+                        <span>Nomad</span>
+                        <span>Consul</span>
+                        <span>Ceph OSD</span>
+                      </div>
+                    </div>
+                    <div class="service-list">
+                      <span>1Password</span>
+                      <span>Terraform</span>
+                      <span>Ansible</span>
+                      <span>Tailscale</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="option" id="workbench">
+            <div class="option-header">
+              <div class="option-copy">
+                <div class="kicker">Option C</div>
+                <h3>Workbench</h3>
+                <p>A more modular app/docs direction. It treats posts, docs, command output, project cards, and token exports as equal citizens. This is the strongest long-term system if the theme grows into CLI/TUI tooling.</p>
+                <p>Best for: project microsites, dashboards, generated reports, CLI docs, agent output pages, internal tools.</p>
+                <div class="tags">
+                  <span class="tag">Reusable</span>
+                  <span class="tag">Component-driven</span>
+                  <span class="tag">CLI/TUI friendly</span>
+                  <span class="tag">Slightly more build work</span>
+                </div>
+              </div>
+              <div class="mock workbench">
+                <div class="browser">
+                  <div class="browser-bar">
+                    <span class="dot"></span>
+                    <span class="dot"></span>
+                    <span class="dot"></span>
+                  </div>
+                  <div class="browser-body">
+                    <div class="workbench-left">
+                      <div class="meta">Project workbench</div>
+                      <h4>Reusable patterns for useful things</h4>
+                      <div class="doc-row">
+                        <span class="stripe"></span>
+                        <div><strong>Explain the system</strong><span>Architecture pages, diagrams, glossary</span></div>
+                      </div>
+                      <div class="doc-row">
+                        <span class="stripe"></span>
+                        <div><strong>Show the state</strong><span>Status tables, version cards, drift notes</span></div>
+                      </div>
+                      <div class="doc-row">
+                        <span class="stripe"></span>
+                        <div><strong>Teach the workflow</strong><span>Runbooks, commands, failure modes</span></div>
+                      </div>
+                    </div>
+                    <div class="workbench-right">
+                      <div class="cli">
+                        <b>matt@octant</b>:~$ octant status<br>
+                        cluster: steady<br>
+                        nomad: 3 servers<br>
+                        consul: 9 members<br>
+                        ceph: check before touching anything<br><br>
+                        <b>theme</b>: shamsway.workbench<br>
+                        <b>accent</b>: teal + amber<br>
+                        <b>mood</b>: useful, not precious
+                      </div>
+                      <div class="token-grid">
+                        <div class="mini-token" style="background:#28d7e8"></div>
+                        <div class="mini-token" style="background:#f0b35a"></div>
+                        <div class="mini-token" style="background:#c9587a"></div>
+                        <div class="mini-token" style="background:#76c893"></div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+        </section>
+
+        <div class="section-heading">
+          <h2>Reusable guidance</h2>
+          <p>The shared theme should be a small operating system for presentation, not just a blog facelift.</p>
+        </div>
+
+        <section class="notes">
+          <article class="note">
+            <h3>Token-first</h3>
+            <p>Keep colors, spacing, type, radii, shadows, and syntax colors in one source that can export to SCSS, JSON, and terminal palettes.</p>
+          </article>
+          <article class="note">
+            <h3>Surface modes</h3>
+            <p>Use the same components across blog, docs, app, and terminal surfaces. Change density and background, not the whole identity.</p>
+          </article>
+          <article class="note">
+            <h3>Personality budget</h3>
+            <p>Let humor live in examples, microcopy, and post voice. Keep navigation, docs, and status surfaces plain and dependable.</p>
+          </article>
+        </section>
+      </main>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,47 @@
+:root {
+  --sw-bg: #0e1113;
+  --sw-bg-warm: #15100f;
+  --sw-surface: #15191c;
+  --sw-surface-2: #20262a;
+  --sw-surface-3: #2a3237;
+  --sw-paper: #fffaf0;
+  --sw-paper-muted: #f3eee4;
+  --sw-text: #e8ecef;
+  --sw-text-soft: #b7c0c5;
+  --sw-text-muted: #7f8b93;
+  --sw-paper-text: #22282c;
+  --sw-paper-soft: #63707a;
+  --sw-border: #334049;
+  --sw-border-soft: #263238;
+  --sw-border-paper: #d8cfbf;
+  --sw-accent: #28d7e8;
+  --sw-accent-2: #3273dc;
+  --sw-paper-link: #2860b8;
+  --sw-amber: #f0b35a;
+  --sw-berry: #c9587a;
+  --sw-green: #76c893;
+  --sw-red: #e0564f;
+  --sw-black: #050708;
+  --sw-white: #ffffff;
+  --sw-font-sans: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --sw-font-mono: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+  --sw-radius-sm: 6px;
+  --sw-radius-md: 8px;
+  --sw-radius-lg: 12px;
+  --sw-radius-full: 999px;
+  --sw-space-xs: 4px;
+  --sw-space-sm: 8px;
+  --sw-space-md: 16px;
+  --sw-space-lg: 32px;
+  --sw-space-xl: 64px;
+  --sw-page: clamp(1rem, 4vw, 3rem);
+  --sw-content: min(72ch, 100%);
+  --sw-motion-fast: 160ms;
+  --sw-motion-normal: 260ms;
+  --sw-motion-slow: 480ms;
+  --sw-ease: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.sw-dot-grid {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40'%3E%3Ccircle cx='20' cy='20' r='1' fill='%2328D7E8' opacity='0.09'/%3E%3C/svg%3E");
+}
